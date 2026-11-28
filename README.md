@@ -2,6 +2,10 @@
 
 A **Streamlit** web application that predicts the next word in a given text sequence using recurrent neural network (**GRU** and **LSTM**) models trained on William Shakespeare's *Hamlet*.
 
+## Live Demo
+
+Try the hosted web app directly: **[https://lstm-gru.streamlit.app/](https://lstm-gru.streamlit.app/)**
+
 ## Web App Preview
 
 ![Next Word Prediction Web App](assets/app_screenshot.png)
@@ -28,6 +32,7 @@ lstmRNN/
 ├── next_word_gru.h5         # Pre-trained GRU model
 ├── next_word_lstm.h5        # Pre-trained LSTM model
 ├── tokenizer.pkl            # Fitted Keras Tokenizer
+├── requirements.txt         # Runtime dependencies for Streamlit app
 ├── assets/
 │   └── app_screenshot.png   # Screenshot of the running Streamlit app
 └── README.md                # Project documentation
@@ -66,11 +71,13 @@ Both models were compiled with `categorical_crossentropy` loss and the `adam` op
 
 ### Prerequisites
 
-The models and notebook were built with Python 3.11 and TensorFlow `2.15.0`. Install the required packages:
+The models and notebook were built with Python 3.11 and TensorFlow `2.15.0`. Install the app dependencies:
 
 ```bash
-pip install streamlit tensorflow==2.15.0 numpy pandas nltk scikit-learn h5py
+pip install -r requirements.txt
 ```
+
+*(If running [nxtwprd.ipynb](nxtwprd.ipynb) to retrain the models, also install `pandas`, `nltk`, and `scikit-learn`.)*
 
 ### Run the Streamlit App
 
