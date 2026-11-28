@@ -1,5 +1,9 @@
-streamlit
+# Python 3.11 required (test-env uses Python 3.11.10)
+# On Streamlit Cloud: select Python 3.11 under "Advanced settings..." when deploying
+streamlit==1.60.0
 tensorflow-cpu==2.15.0; sys_platform == "linux"
 tensorflow==2.15.0; sys_platform != "linux"
+keras==2.15.0
 numpy==1.26.4
 h5py==3.12.1
+protobuf==4.25.9
