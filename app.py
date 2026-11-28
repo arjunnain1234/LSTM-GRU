@@ -49,7 +49,9 @@ if st.button('Predict Next Word'):
     st.write(f'Next word: {next_word}')
 
 st.divider()
-st.subheader('Sample Text (hamlet.txt)')
-st.caption('Scroll through the corpus below (e.g. "Was (as you know) by Fortinbras of" or "At least the whisper goes so: Our last") and copy any phrase to test above.')
+st.subheader('Sample Text')
+st.caption('Scroll through the corpus below (e.g. "Was as you know by Fortinbras of" or "At least the whisper goes so: Our last") and copy any phrase to test above.')
 with st.container(height=300):
-    st.text(load_sample_text())
+    st.text(load_sample_text()) 
+
+    
