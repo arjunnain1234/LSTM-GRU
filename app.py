@@ -6,10 +6,23 @@ import pickle
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
-model = load_model('next_word_gru.h5') # To load LSTM model use (next_word_lstm.h5) Model trained till 100 epochs.
+@st.cache_resource
+def load_artifacts():
+    """Load the trained model and tokenizer once per app session."""
+    loaded_model = load_model('next_word_gru.h5') # To load LSTM model use (next_word_lstm.h5) Model trained till 100 epochs.
+    with open('tokenizer.pkl', 'rb') as handle:
+        loaded_tokenizer = pickle.load(handle)
+    return loaded_model, loaded_tokenizer
 
-with open('tokenizer.pkl', 'rb') as handle:
-    tokenizer = pickle.load(handle)
+
+@st.cache_data
+def load_sample_text():
+    """Load the Hamlet corpus text for the scrollable reference box."""
+    with open('hamlet.txt', 'r', encoding='utf-8') as file:
+        return file.read()
+
+
+model, tokenizer = load_artifacts()
 
 
 def predict_next_word(model,tokenizer,text,max_seq_len):
@@ -34,3 +47,9 @@ if st.button('Predict Next Word'):
     max_seq_len = model.input_shape[1]+1
     next_word = predict_next_word(model,tokenizer,input_text,max_seq_len)
     st.write(f'Next word: {next_word}')
+
+st.divider()
+st.subheader('Sample Text (hamlet.txt)')
+st.caption('Scroll through the corpus below (e.g. "Was (as you know) by Fortinbras of" or "At least the whisper goes so: Our last") and copy any phrase to test above.')
+with st.container(height=300):
+    st.text(load_sample_text())

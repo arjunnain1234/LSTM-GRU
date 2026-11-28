@@ -89,8 +89,8 @@ Then open the local URL printed by Streamlit (typically `http://localhost:8501`)
 
 ### Switching Between GRU and LSTM
 
-By default, `app.py` loads `next_word_gru.h5`. To switch to the LSTM model, update line 9 (and optionally the title on line 30) in `app.py`:
+By default, `app.py` loads `next_word_gru.h5`. To switch to the LSTM model, update `load_model(...)` inside `load_artifacts()` (and optionally `st.title(...)`) in `app.py`:
 
 ```python
-model = load_model('next_word_lstm.h5')
+loaded_model = load_model('next_word_lstm.h5')
 ```
